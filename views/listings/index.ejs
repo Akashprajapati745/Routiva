@@ -1,0 +1,233 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="wl-explore-page">
+
+    <div class="routiva-filters wl-reveal">
+
+    <a href="/listings" class="routiva-filter active">
+    <i class="fa-solid fa-fire"></i>
+    <span>Trending</span>
+</a>
+
+   <a
+    href="/listings?category=Beachfront"
+    class="routiva-filter <%= category === 'Beachfront' ? 'active' : '' %>">
+    <i class="fa-solid fa-umbrella-beach"></i>
+    <span>Beachfront</span>
+</a>
+
+    <a
+    href="/listings?category=Mountains"
+    class="routiva-filter <%= category === 'Mountains' ? 'active' : '' %>"
+>
+    <i class="fa-solid fa-mountain-sun"></i>
+    <span>Mountains</span>
+</a>
+
+    <a
+    href="/listings?category=Luxury"
+    class="routiva-filter <%= category === 'Luxury' ? 'active' : '' %>"
+>
+    <i class="fa-solid fa-gem"></i>
+    <span>Luxury</span>
+</a>
+
+    <a
+    href="/listings?category=City"
+    class="routiva-filter <%= category === 'City' ? 'active' : '' %>"
+>
+    <i class="fa-solid fa-city"></i>
+    <span>City</span>
+</a>
+
+    <a
+    href="/listings?category=Budget Friendly"
+    class="routiva-filter <%= category === 'Budget Friendly' ? 'active' : '' %>"
+>
+    <i class="fa-solid fa-wallet"></i>
+    <span>Budget Friendly</span>
+</a>
+
+    <a
+    href="/listings?category=New%20%26%20Noteworthy"
+    class="routiva-filter <%= category === 'New & Noteworthy' ? 'active' : '' %>"
+>
+    <i class="fa-solid fa-star"></i>
+    <span>New & Noteworthy</span>
+</a>
+            <div class="tax-toggle">
+                <div class="form-check-reverse form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+                    <label class="form-check-label" for="switchCheckDefault">Display total after taxes</label>
+                </div>
+            </div>
+</div>
+    <div class="wl-explore-header wl-reveal">
+        <span class="wl-kicker">Discover the world</span>
+        <h1>Explore stays</h1>
+        <p>Find unique places and unforgettable experiences.</p>
+    </div>
+
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 g-4">
+
+        <% for(let [index, listing] of allListings.entries()) { %>
+
+            <div class="col wl-reveal wl-reveal-delay-<%= Math.min(index + 1, 6) %>">
+
+                <a href="/listings/<%= listing._id %>" class="listing-link">
+
+                    <div class="card listing-card">
+
+                        <div class="listing-image-wrapper">
+                            <img
+                                src="<%= listing.image.url %>"
+                                class="card-img-top"
+                                alt="listing_image"
+                            >
+
+                            <div class="listing-image-overlay">
+                                <span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <h5 class="listing-title">
+                                <%= listing.title %>
+                            </h5>
+
+                            <p class="listing-location">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <%= listing.location %>, <%= listing.country %>
+                            </p>
+
+                            <p class="listing-price">
+
+                                <strong>
+
+                                    &#8377;
+
+                                    <span
+                                        class="price-value"
+                                        data-price="<%= listing.price %>"
+                                    >
+                                        <%= listing.price.toLocaleString("en-IN") %>
+                                    </span>
+
+                                </strong>
+
+                                <span>
+                                    / night
+                                </span>
+
+
+                                <!-- GST -->
+                                <span
+                                    class="listing-tax tax-info"
+                                    style="display: none;"
+                                >
+                                    +18% GST
+                                </span>
+
+                            </p>
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     TAX SCRIPT
+========================== -->
+
+<script>
+
+    const taxSwitch =
+        document.getElementById("switchCheckDefault");
+
+
+    taxSwitch.addEventListener("change", () => {
+
+        /* Get all listing prices */
+        const prices =
+            document.querySelectorAll(".price-value");
+
+
+        /* Get all GST labels */
+        const taxInfo =
+            document.querySelectorAll(".tax-info");
+
+
+        prices.forEach((priceElement, index) => {
+
+            /* Original price from data-price */
+            const originalPrice =
+                Number(
+                    priceElement.getAttribute("data-price")
+                );
+
+
+            /* =========================
+               TAX ON
+            ========================== */
+
+            if (taxSwitch.checked) {
+
+                const totalPrice =
+                    Math.round(originalPrice * 1.18);
+
+
+                priceElement.innerText =
+                    totalPrice.toLocaleString("en-IN");
+
+
+                taxInfo[index].style.display =
+                    "inline";
+
+            }
+            
+            /* =========================
+               TAX OFF
+            ========================== */
+
+            else {
+
+                priceElement.innerText =
+                    originalPrice.toLocaleString("en-IN");
+
+
+                taxInfo[index].style.display =
+                    "none";
+
+            }
+
+        });
+
+    });
+
+</script>  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

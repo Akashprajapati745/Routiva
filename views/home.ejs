@@ -1,0 +1,167 @@
+<% layout("/layouts/boilerplate") %>
+
+<!-- ============================= HERO ============================= -->
+<section class="wl-hero">
+    <svg class="wl-hero-route" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M -20 560 C 250 620, 380 380, 620 420 S 980 220, 1220 260"
+              fill="none" stroke="#F0916B" stroke-width="2" stroke-dasharray="2 14"
+              stroke-linecap="round" opacity="0.7"/>
+        <circle cx="620" cy="420" r="4" fill="#F0916B" opacity="0.9"/>
+        <circle cx="-20" cy="560" r="4" fill="#F0916B" opacity="0.9"/>
+    </svg>
+    <div class="wl-hero-inner">
+        <span class="wl-eyebrow">Routiva</span>
+        <h1 class="wl-reveal">Discover places worth remembering.</h1>
+        <p class="wl-hero-sub wl-reveal wl-reveal-delay-1">
+            Routiva is a place to discover, explore and share unique stays and destinations —
+            browse handpicked properties, see exactly where they are, and book your next story.
+        </p>
+        <div class="wl-hero-ctas wl-reveal wl-reveal-delay-2">
+            <a href="/listings" class="wl-btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Explore Listings</a>
+            <a href="/listings/new" class="wl-btn-outline">Host Your Place</a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================= ABOUT ============================= -->
+<section class="wl-section" id="about">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-5 wl-reveal">
+            <div class="wl-about-img">
+                <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=80&w=1000&auto=format&fit=crop" alt="Traveller looking over a mountain valley">
+            </div>
+        </div>
+        <div class="col-lg-7 wl-reveal wl-reveal-delay-1">
+            <span class="wl-kicker">About Routiva</span>
+            <h2>A full-stack home for the way you actually travel.</h2>
+            <p class="wl-lead">
+                Routiva is a full-stack travel and lodging platform built end-to-end — from listing pages
+                and interactive maps to authentication, reviews and image uploads. It's designed to make
+                discovering and sharing a stay feel effortless.
+            </p>
+            <ul class="wl-about-list">
+                <li><i class="fa-solid fa-circle-check"></i> Discover interesting places to stay</li>
+                <li><i class="fa-solid fa-circle-check"></i> View detailed property information</li>
+                <li><i class="fa-solid fa-circle-check"></i> Explore every location on an interactive map</li>
+                <li><i class="fa-solid fa-circle-check"></i> Create, edit and manage your own listings</li>
+                <li><i class="fa-solid fa-circle-check"></i> Leave and read honest reviews</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ============================= FEATURES ============================= -->
+<section class="wl-section wl-section-tight">
+    <div class="text-center mx-auto wl-reveal" style="max-width: 640px;">
+        <span class="wl-kicker">What's inside</span>
+        <h2>Everything you need to explore</h2>
+    </div>
+
+    <div class="row g-4 mt-3">
+        <div class="col-md-4 wl-reveal">
+            <div class="wl-feature-card">
+                <div class="wl-feature-icon"><i class="fa-solid fa-compass"></i></div>
+                <h5>Explore Listings</h5>
+                <p>Browse a curated set of properties and destinations from a clean, fast index page.</p>
+            </div>
+        </div>
+        <div class="col-md-4 wl-reveal wl-reveal-delay-1">
+            <div class="wl-feature-card">
+                <div class="wl-feature-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                <h5>Interactive Maps</h5>
+                <p>See exactly where a listing is located with a live, zoomable map on every stay.</p>
+            </div>
+        </div>
+        <div class="col-md-4 wl-reveal wl-reveal-delay-2">
+            <div class="wl-feature-card">
+                <div class="wl-feature-icon"><i class="fa-solid fa-house-flag"></i></div>
+                <h5>Listing Management</h5>
+                <p>Owners can create, edit and delete their own listings with full control.</p>
+            </div>
+        </div>
+        <div class="col-md-4 wl-reveal">
+            <div class="wl-feature-card">
+                <div class="wl-feature-icon"><i class="fa-solid fa-star"></i></div>
+                <h5>Reviews</h5>
+                <p>Share your experience and rate properties to help other travellers decide.</p>
+            </div>
+        </div>
+        <div class="col-md-4 wl-reveal wl-reveal-delay-1">
+            <div class="wl-feature-card">
+                <div class="wl-feature-icon"><i class="fa-solid fa-user-lock"></i></div>
+                <h5>Authentication</h5>
+                <p>Secure signup and login keeps every listing and review tied to a real owner.</p>
+            </div>
+        </div>
+        <div class="col-md-4 wl-reveal wl-reveal-delay-2">
+            <div class="wl-feature-card">
+                <div class="wl-feature-icon"><i class="fa-solid fa-image"></i></div>
+                <h5>Image Uploads</h5>
+                <p>Listings ship with attractive property photos, hosted and optimized in the cloud.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================= STATS ============================= -->
+<section class="wl-section-tight">
+    <div class="wl-stats wl-reveal">
+        <div class="row g-4">
+            <div class="col-6 col-md-3 wl-stat">
+                <span class="wl-stat-num" data-count="<%= stats.listings %>" data-suffix="+">0</span>
+                <span class="wl-stat-label">Listings</span>
+            </div>
+            <div class="col-6 col-md-3 wl-stat">
+                <span class="wl-stat-num" data-count="<%= stats.destinations %>" data-suffix="+">0</span>
+                <span class="wl-stat-label">Destinations</span>
+            </div>
+            <div class="col-6 col-md-3 wl-stat">
+                <span class="wl-stat-num" data-count="<%= stats.reviews %>" data-suffix="+">0</span>
+                <span class="wl-stat-label">Reviews</span>
+            </div>
+            <div class="col-6 col-md-3 wl-stat">
+                <span class="wl-stat-num">24/7</span>
+                <span class="wl-stat-label">Explore</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================= FEATURED STAYS ============================= -->
+<section class="wl-section">
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 wl-reveal">
+        <div>
+            <span class="wl-kicker">Handpicked</span>
+            <h2 class="mb-0">Explore Featured Stays</h2>
+        </div>
+            <a href="/listings" class="wl-view-all">
+               <span>View all stays</span>
+               <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    <% if (featuredListings && featuredListings.length) { %>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-2">
+        <% featuredListings.forEach((listing, i) => { %>
+        <div class="col wl-reveal wl-reveal-delay-<%= (i % 3) + 1 %>">
+            <a href="/listings/<%= listing._id %>" class="wl-stay-card">
+                <div class="wl-stay-media">
+                    <img src="<%= listing.image.url %>" alt="<%= listing.title %>">
+                    <span class="wl-stay-price-tag">&#8377;<%= listing.price ? listing.price.toLocaleString("en-IN") : "—" %> / night</span>
+                </div>
+                <div class="wl-stay-body">
+                    <h6><%= listing.title %></h6>
+                    <div class="wl-stay-loc"><i class="fa-solid fa-location-dot"></i><%= listing.location %>, <%= listing.country %></div>
+                    <span class="wl-stay-cta">View Details <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </a>
+        </div>
+        <% }) %>
+    </div>
+    <% } else { %>
+    <div class="wl-empty-state wl-reveal mt-3">
+        <i class="fa-solid fa-suitcase-rolling fa-2x mb-2"></i>
+        <p class="mb-0">No listings yet — be the first to <a href="/listings/new">create one</a>.</p>
+    </div>
+    <% } %>
+</section>
